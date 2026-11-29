@@ -1,0 +1,43 @@
+name: Informar de un error
+description: Algo no funciona como debería en MT Feed Socios.
+title: "[Error] "
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: "Si es un problema de seguridad, NO lo publiques aquí: lee SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Versión del plugin
+      placeholder: "por ejemplo 1.2.1"
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Versión de WordPress y de PHP
+      placeholder: "por ejemplo WordPress 7.1, PHP 8.3"
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: Qué ocurre
+      description: Qué ves y qué esperabas ver.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Ir a…
+        2. Pulsar…
+        3. Ver el error…
+    validations:
+      required: true
+  - type: textarea
+    id: registro
+    attributes:
+      label: Mensajes de error o registro
+      description: Copia aquí los errores de PHP o de la consola. Quita antes cualquier dato privado.
+      render: shell
