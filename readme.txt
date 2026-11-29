@@ -39,8 +39,7 @@ By default, deleting the plugin keeps the partner tokens, so the same URLs work 
 == Changelog ==
 
 = 1.2.1 =
-* Full GPL-3.0-or-later notice and SPDX tags in every file; Update URI: false.
-* GitHub links now point to the plugin repository.
+* Accessibility of the settings screen: the partner URL fields and the partner name field have associated labels (SonarQube Cloud: Web:InputWithoutLabelCheck).
 
 = 1.2.0 =
 * New "Desinstalación" setting: optionally delete all tokens and settings when the plugin is deleted.

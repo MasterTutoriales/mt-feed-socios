@@ -1,7 +1,4 @@
 <?php
-// SPDX-FileCopyrightText: 2026 Angel I. Matos Rivas <https://mastertutoriales.com>
-// SPDX-License-Identifier: GPL-3.0-or-later
-
 /**
  * Desinstalación de MT Feed Socios.
  *

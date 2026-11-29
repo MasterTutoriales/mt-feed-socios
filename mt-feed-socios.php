@@ -1,36 +1,16 @@
 <?php
 /**
  * Plugin Name:       MT Feed Socios
- * Plugin URI:        https://github.com/MasterTutoriales/mt-feed-socios
+ * Plugin URI:        https://github.com/MasterTutoriales/mt-plugins
  * Description:       Feed RSS privado con el texto completo para agregadores autorizados (Squid, etc.). Cada socio tiene su propio token; sin un token válido el feed responde 404. El feed público sigue mostrando solo el extracto.
  * Version:           1.2.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            Angel I. Matos Rivas
+ * Author:            MasterTutoriales
  * Author URI:        https://mastertutoriales.com/
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Update URI:        false
  * Text Domain:       mt-feed-socios
- *
- * SPDX-FileCopyrightText: 2026 Angel I. Matos Rivas <https://mastertutoriales.com>
- * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * MT Feed Socios - Feed RSS privado con texto completo para agregadores autorizados de MasterTutoriales
- * Copyright (C) 2026 Angel I. Matos Rivas <https://mastertutoriales.com>
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -303,9 +283,13 @@ function mt_fs_admin_page() {
 				<tr><td colspan="3">Todavía no hay socios.</td></tr>
 			<?php endif; ?>
 			<?php foreach ( mt_fs_tokens() as $token => $label ) : ?>
+				<?php $mt_fs_id = 'mt-fs-url-' . sanitize_key( $label ) . '-' . substr( hash( 'sha256', (string) $token ), 0, 8 ); ?>
 				<tr>
 					<td><strong><?php echo esc_html( $label ); ?></strong></td>
-					<td><input type="text" readonly class="large-text code" onclick="this.select()" value="<?php echo esc_attr( add_query_arg( 'token', $token, $base ) ); ?>"></td>
+					<td>
+						<label for="<?php echo esc_attr( $mt_fs_id ); ?>" class="screen-reader-text">URL del feed de <?php echo esc_html( $label ); ?></label>
+						<input id="<?php echo esc_attr( $mt_fs_id ); ?>" type="text" readonly class="large-text code" onclick="this.select()" value="<?php echo esc_attr( add_query_arg( 'token', $token, $base ) ); ?>">
+					</td>
 					<td>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm('¿Revocar el acceso de este socio?');">
 							<?php wp_nonce_field( 'mt_fs_revoke' ); ?>
@@ -322,7 +306,8 @@ function mt_fs_admin_page() {
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<?php wp_nonce_field( 'mt_fs_add' ); ?>
 			<input type="hidden" name="action" value="mt_fs_add">
-			<input type="text" name="label" placeholder="nombre del socio (ej. inoreader)" required pattern="[a-z0-9_-]+">
+			<label for="mt-fs-label">Nombre del socio</label>
+			<input id="mt-fs-label" type="text" name="label" placeholder="ej. inoreader" required pattern="[a-z0-9_-]+">
 			<button class="button button-primary">Crear URL</button>
 			<p class="description">Solo minúsculas, números y guiones. El nombre se usa también como utm_source en GA4.</p>
 		</form>
@@ -361,7 +346,7 @@ if ( ! function_exists( 'mt_fs_marca' ) ) {
 			</div>
 			<nav class="mt-marca__enlaces" aria-label="Enlaces de MasterTutoriales">
 				<a href="https://mastertutoriales.com/" target="_blank" rel="noopener">mastertutoriales.com</a>
-				<a href="https://github.com/MasterTutoriales/mt-feed-socios" target="_blank" rel="noopener">GitHub</a>
+				<a href="https://github.com/MasterTutoriales/mt-plugins" target="_blank" rel="noopener">GitHub</a>
 			</nav>
 		</div>
 		<style>
@@ -382,7 +367,7 @@ add_filter(
 	function ( $enlaces, $archivo ) {
 		if ( plugin_basename( __FILE__ ) === $archivo ) {
 			$enlaces[] = '<a href="https://mastertutoriales.com/" target="_blank" rel="noopener">MasterTutoriales</a>';
-			$enlaces[] = '<a href="https://github.com/MasterTutoriales/mt-feed-socios" target="_blank" rel="noopener">GitHub</a>';
+			$enlaces[] = '<a href="https://github.com/MasterTutoriales/mt-plugins" target="_blank" rel="noopener">GitHub</a>';
 		}
 		return $enlaces;
 	},
