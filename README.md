@@ -1,5 +1,12 @@
 # MT Feed Socios
 
+[![Licencia: GPL v3 o posterior](https://img.shields.io/github/license/MasterTutoriales/mt-feed-socios)](LICENSE)
+[![WordPress 6.0+, probado hasta 7.1](https://img.shields.io/badge/WordPress-6.0%2B%20%C2%B7%20probado%207.1-21759B?logo=wordpress&logoColor=white)](https://wordpress.org/download/)
+[![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/supported-versions.php)
+[![Quality Gate (SonarQube Cloud)](https://sonarcloud.io/api/project_badges/measure?project=MasterTutoriales_mt-feed-socios&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=MasterTutoriales_mt-feed-socios)
+[![Seguridad (SonarQube Cloud)](https://sonarcloud.io/api/project_badges/measure?project=MasterTutoriales_mt-feed-socios&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=MasterTutoriales_mt-feed-socios)
+[![Último cambio](https://img.shields.io/github/last-commit/MasterTutoriales/mt-feed-socios)](https://github.com/MasterTutoriales/mt-feed-socios/commits/main)
+
 Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **1.2.2**.
 
 Feed RSS privado con el texto completo para agregadores autorizados. Cada socio tiene su propio token; sin un token válido el feed responde 404. El feed público sigue mostrando solo el extracto.
