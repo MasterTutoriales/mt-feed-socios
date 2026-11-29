@@ -2,7 +2,18 @@
 
 Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **1.2.1**.
 
-Feed RSS privado con el texto completo para agregadores autorizados. Cada socio tiene su propio token; sin un token válido el feed responde 404. El feed público sigue mostrando solo el extracto. Ajustes: **Ajustes › MT Feed Socios**.
+Feed RSS privado con el texto completo para agregadores autorizados. Cada socio tiene su propio token; sin un token válido el feed responde 404. El feed público sigue mostrando solo el extracto.
+
+Ajustes: **Ajustes › MT Feed Socios**.
+
+## Revisión de seguridad
+
+El código ha pasado las revisiones de seguridad y calidad con:
+
+- [Plugin Check](https://wordpress.org/plugins/plugin-check/), la herramienta oficial del equipo de plugins de WordPress.org.
+- [JAZ-X Code Inspection](https://wordpress.org/plugins/jaz-x-code-inspection/), inspección estática del código.
+
+Si encuentras un problema de seguridad, lee [SECURITY.md](SECURITY.md).
 
 ## Instalar o actualizar
 
@@ -14,7 +25,7 @@ Feed RSS privado con el texto completo para agregadores autorizados. Cada socio 
 
 - Repositorio **privado**.
 - Nunca subir tokens, contraseñas, claves de API, correos, datos de suscriptores ni archivos `.env`.
-- Cada cambio: subir la versión en la cabecera del plugin y en `readme.txt`, y explicar el cambio en el commit, firmado con el nombre de la chat o de la persona (por ejemplo `[MT Principale]`).
+- Cómo contribuir: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licencia
 
