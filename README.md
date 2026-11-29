@@ -1,6 +1,6 @@
 # MT Feed Socios
 
-Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **1.2.1**.
+Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **1.2.2**.
 
 Feed RSS privado con el texto completo para agregadores autorizados. Cada socio tiene su propio token; sin un token válido el feed responde 404. El feed público sigue mostrando solo el extracto.
 

@@ -1,16 +1,36 @@
 <?php
 /**
  * Plugin Name:       MT Feed Socios
- * Plugin URI:        https://github.com/MasterTutoriales/mt-plugins
+ * Plugin URI:        https://github.com/MasterTutoriales/mt-feed-socios
  * Description:       Feed RSS privado con el texto completo para agregadores autorizados (Squid, etc.). Cada socio tiene su propio token; sin un token válido el feed responde 404. El feed público sigue mostrando solo el extracto.
- * Version:           1.2.1
+ * Version:           1.2.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            MasterTutoriales
+ * Author:            Angel I. Matos Rivas
  * Author URI:        https://mastertutoriales.com/
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
+ * Update URI:        false
  * Text Domain:       mt-feed-socios
+ *
+ * SPDX-FileCopyrightText: 2026 Angel I. Matos Rivas <https://mastertutoriales.com>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * MT Feed Socios - Feed RSS privado con texto completo para agregadores autorizados de MasterTutoriales
+ * Copyright (C) 2026 Angel I. Matos Rivas <https://mastertutoriales.com>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -270,7 +290,7 @@ function mt_fs_admin_page() {
 	$base = home_url( '/feed/' . MT_FS_FEED . '/' );
 	?>
 	<div class="wrap">
-		<?php mt_fs_marca( 'MT Feed Socios 1.2.1' ); ?>
+		<?php mt_fs_marca( 'MT Feed Socios 1.2.2' ); ?>
 		<h1>MT Feed Socios</h1>
 		<?php if ( isset( $_GET['mt-fs-guardado'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
 			<div class="notice notice-success is-dismissible"><p>Ajustes guardados.</p></div>
@@ -346,7 +366,7 @@ if ( ! function_exists( 'mt_fs_marca' ) ) {
 			</div>
 			<nav class="mt-marca__enlaces" aria-label="Enlaces de MasterTutoriales">
 				<a href="https://mastertutoriales.com/" target="_blank" rel="noopener">mastertutoriales.com</a>
-				<a href="https://github.com/MasterTutoriales/mt-plugins" target="_blank" rel="noopener">GitHub</a>
+				<a href="https://github.com/MasterTutoriales/mt-feed-socios" target="_blank" rel="noopener">GitHub</a>
 			</nav>
 		</div>
 		<style>
@@ -367,7 +387,7 @@ add_filter(
 	function ( $enlaces, $archivo ) {
 		if ( plugin_basename( __FILE__ ) === $archivo ) {
 			$enlaces[] = '<a href="https://mastertutoriales.com/" target="_blank" rel="noopener">MasterTutoriales</a>';
-			$enlaces[] = '<a href="https://github.com/MasterTutoriales/mt-plugins" target="_blank" rel="noopener">GitHub</a>';
+			$enlaces[] = '<a href="https://github.com/MasterTutoriales/mt-feed-socios" target="_blank" rel="noopener">GitHub</a>';
 		}
 		return $enlaces;
 	},
