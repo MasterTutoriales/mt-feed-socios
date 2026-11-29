@@ -8,10 +8,11 @@ Ajustes: **Ajustes › MT Feed Socios**.
 
 ## Revisión de seguridad
 
-El código ha pasado las revisiones de seguridad y calidad con:
+El código ha pasado las revisiones de seguridad y calidad (noviembre de 2026) sin problemas detectados:
 
 - [Plugin Check](https://wordpress.org/plugins/plugin-check/), la herramienta oficial del equipo de plugins de WordPress.org.
 - [JAZ-X Code Inspection](https://wordpress.org/plugins/jaz-x-code-inspection/), inspección estática del código.
+- [Semgrep](https://semgrep.dev/), análisis estático de seguridad: 0 problemas.
 
 Si encuentras un problema de seguridad, lee [SECURITY.md](SECURITY.md).
 
