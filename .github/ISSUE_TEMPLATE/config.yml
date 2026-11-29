@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerabilidad de seguridad
+    url: https://mastertutoriales.com/.well-known/security.txt
+    about: No abras una issue pública. Sigue las instrucciones de security.txt.
+  - name: Otras consultas
+    url: https://mastertutoriales.com/contacto/
+    about: Página de contacto de MasterTutoriales.
