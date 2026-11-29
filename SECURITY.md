@@ -8,8 +8,9 @@ Solo la **última versión** de MT Feed Socios recibe correcciones de seguridad.
 
 **No abras una issue pública** ni publiques detalles del fallo antes de que esté corregido.
 
-1. Sigue las instrucciones de nuestro archivo security.txt: https://mastertutoriales.com/.well-known/security.txt
-2. Si no puedes, escríbenos desde la página de contacto: https://mastertutoriales.com/contacto/ (el asunto puede ser solo «Seguridad: MT Feed Socios»).
+1. Usa el botón **Report a vulnerability** de la pestaña **Security** de este repositorio: el informe es privado y solo lo vemos nosotros.
+2. O sigue las instrucciones de nuestro archivo security.txt: https://mastertutoriales.com/.well-known/security.txt
+3. Si no puedes, escríbenos desde la página de contacto: https://mastertutoriales.com/contacto/ (el asunto puede ser solo «Seguridad: MT Feed Socios»).
 
 Incluye, si puedes:
 

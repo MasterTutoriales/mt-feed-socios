@@ -24,7 +24,7 @@ Si encuentras un problema de seguridad, lee [SECURITY.md](SECURITY.md).
 
 ## Reglas del repositorio
 
-- Repositorio **privado**.
+- Repositorio **público**: cualquiera puede leer el código; solo el equipo de MasterTutoriales publica cambios.
 - Nunca subir tokens, contraseñas, claves de API, correos, datos de suscriptores ni archivos `.env`.
 - Cómo contribuir: [CONTRIBUTING.md](CONTRIBUTING.md).
 

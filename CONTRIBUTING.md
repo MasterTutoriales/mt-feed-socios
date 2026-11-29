@@ -1,6 +1,6 @@
 # Cómo contribuir a MT Feed Socios
 
-Este es el código de un plugin propio de [MasterTutoriales](https://mastertutoriales.com). El repositorio es privado y solo el equipo de MT hace cambios, pero estas reglas valen para todos.
+Este es el código de un plugin propio de [MasterTutoriales](https://mastertutoriales.com). El repositorio es público: cualquiera puede leer el código y proponer mejoras con una issue, pero solo el equipo de MT publica cambios. Estas reglas valen para todos.
 
 ## Antes de empezar
 
