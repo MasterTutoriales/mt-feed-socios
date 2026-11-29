@@ -3,7 +3,7 @@ Tags: rss, feed, full text, aggregator, token
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -37,6 +37,10 @@ This plugin does not connect to any external service. Aggregators read the feed 
 By default, deleting the plugin keeps the partner tokens, so the same URLs work again after a reinstall. To delete every trace, tick "Al eliminar el plugin, borrar todos sus datos" at the end of the settings page and save before deleting the plugin. This removes all tokens and the setting, and lets WordPress rebuild its URL rules without the private feed. Deactivating or updating the plugin never deletes data.
 
 == Changelog ==
+
+= 1.2.1 =
+* Full GPL-3.0-or-later notice and SPDX tags in every file; Update URI: false.
+* GitHub links now point to the plugin repository.
 
 = 1.2.0 =
 * New "Desinstalación" setting: optionally delete all tokens and settings when the plugin is deleted.
