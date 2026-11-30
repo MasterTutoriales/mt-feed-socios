@@ -23,6 +23,30 @@ El código ha pasado las revisiones de seguridad y calidad (noviembre de 2026) s
 
 Si encuentras un problema de seguridad, lee [SECURITY.md](SECURITY.md).
 
+## Verificar las descargas
+
+Cada versión publicada en [Releases](https://github.com/MasterTutoriales/mt-feed-socios/releases) incluye el .zip del plugin, su firma PGP (`.zip.asc`) y las sumas de control SHA-256 y SHA-512 firmadas (`SHA256SUMS.asc`, `SHA512SUMS.asc`).
+
+- Clave pública: [KEYS.asc](KEYS.asc) (MasterTutoriales Releases)
+- Huella: `1CDD 5512 3BB2 AF6F DF5D  EF40 984A FB5D 5915 8993`
+
+```bash
+# 1. Importa la clave y comprueba que la huella es exactamente la de arriba
+gpg --import KEYS.asc
+gpg --fingerprint 1CDD55123BB2AF6FDF5DEF40984AFB5D59158993
+
+# 2. Comprueba la firma del .zip
+gpg --verify mt-feed-socios-1.2.2.zip.asc mt-feed-socios-1.2.2.zip
+
+# 3. Comprueba las sumas de control (gpg verifica la firma y extrae la lista)
+gpg --output SHA256SUMS --decrypt SHA256SUMS.asc
+shasum -a 256 -c SHA256SUMS
+gpg --output SHA512SUMS --decrypt SHA512SUMS.asc
+shasum -a 512 -c SHA512SUMS
+```
+
+GnuPG debe mostrar **«Good signature from "MasterTutoriales Releases"»** («Firma correcta» si lo usas en español) y `shasum` debe responder **OK**. El aviso de que la clave no está certificada con una firma de confianza es normal: lo importante es que la huella coincida. Si la firma no es válida o la huella es distinta, no instales el archivo y avísanos (ver [SECURITY.md](SECURITY.md)).
+
 ## Instalar o actualizar
 
 1. Descarga el repositorio (**Code › Download ZIP**), descomprímelo y vuelve a comprimir solo los archivos del plugin dentro de una carpeta `mt-feed-socios/`.

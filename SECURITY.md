@@ -25,6 +25,15 @@ Incluye, si puedes:
 - Una primera valoración en un plazo de **14 días**.
 - Si el fallo se confirma, publicaremos una versión corregida lo antes posible y, si quieres, te mencionaremos en el changelog.
 
+## Verificar las versiones
+
+Las versiones publicadas en [Releases](https://github.com/MasterTutoriales/mt-feed-socios/releases) van firmadas con la clave PGP **MasterTutoriales Releases**:
+
+- Clave pública: [KEYS.asc](KEYS.asc)
+- Huella: `1CDD 5512 3BB2 AF6F DF5D  EF40 984A FB5D 5915 8993`
+
+Las instrucciones están en el [README](README.md#verificar-las-descargas). Si encuentras un archivo que dice ser de MasterTutoriales sin una firma válida de esta clave, no lo instales e infórmanos como se indica arriba.
+
 ## Fuera de alcance
 
 - Problemas de WordPress, de otros plugins o del alojamiento (infórmalos a sus autores).
