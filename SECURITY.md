@@ -31,6 +31,7 @@ Las versiones publicadas en [Releases](https://github.com/MasterTutoriales/mt-fe
 
 - Clave pública: [KEYS.asc](KEYS.asc)
 - Huella: `1CDD 5512 3BB2 AF6F DF5D  EF40 984A FB5D 5915 8993`
+- Firmada por la clave de Proton Mail de nuestro contacto de seguridad (huella `18A5 D207 B567 3C8A D62A  1C71 4AB6 6E03 4FF2 A653`).
 
 Las instrucciones están en el [README](README.md#verificar-las-descargas). Si encuentras un archivo que dice ser de MasterTutoriales sin una firma válida de esta clave, no lo instales e infórmanos como se indica arriba.
 

@@ -29,6 +29,7 @@ Cada versión publicada en [Releases](https://github.com/MasterTutoriales/mt-fee
 
 - Clave pública: [KEYS.asc](KEYS.asc) (MasterTutoriales Releases)
 - Huella: `1CDD 5512 3BB2 AF6F DF5D  EF40 984A FB5D 5915 8993`
+- La clave está firmada por la clave de Proton Mail de nuestro contacto de seguridad, el que indica [security.txt](https://mastertutoriales.com/.well-known/security.txt) (huella `18A5 D207 B567 3C8A D62A  1C71 4AB6 6E03 4FF2 A653`). Si tienes esa clave, `gpg --check-signatures 1CDD55123BB2AF6FDF5DEF40984AFB5D59158993` muestra su firma como `sig!`.
 
 ```bash
 # 1. Importa la clave y comprueba que la huella es exactamente la de arriba
