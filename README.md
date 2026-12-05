@@ -7,9 +7,15 @@
 [![Seguridad (SonarQube Cloud)](https://sonarcloud.io/api/project_badges/measure?project=MasterTutoriales_mt-feed-socios&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=MasterTutoriales_mt-feed-socios)
 [![Último cambio](https://img.shields.io/github/last-commit/MasterTutoriales/mt-feed-socios)](https://github.com/MasterTutoriales/mt-feed-socios/commits/main)
 
-Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **1.2.2**.
+Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **1.3.1**.
 
-Feed RSS privado con el texto completo para agregadores autorizados. Cada socio tiene su propio token; sin un token válido el feed responde 404. El feed público sigue mostrando solo el extracto.
+Feed RSS privado para agregadores autorizados. Cada socio tiene su propio token; sin un token válido el feed responde 404. El feed público sigue mostrando solo el extracto.
+
+- Feed general o por categoría (`&cat=slug`).
+- Cada categoría va completa o en avance: la primera parte del artículo, cortada al final de una sección, con el enlace a la guía completa.
+- Contador de descargas por socio (sin IP, user-agent ni cookies), desactivable.
+- Dirección de Google FeedBurner opcional por socio.
+- Exportar e importar los ajustes en JSON (nunca los tokens ni las estadísticas).
 
 Ajustes: **Ajustes › MT Feed Socios**.
 
@@ -37,7 +43,7 @@ gpg --import KEYS.asc
 gpg --fingerprint 1CDD55123BB2AF6FDF5DEF40984AFB5D59158993
 
 # 2. Comprueba la firma del .zip
-gpg --verify mt-feed-socios-1.2.2.zip.asc mt-feed-socios-1.2.2.zip
+gpg --verify mt-feed-socios-1.3.1.zip.asc mt-feed-socios-1.3.1.zip
 
 # 3. Comprueba las sumas de control (gpg verifica la firma y extrae la lista)
 gpg --output SHA256SUMS --decrypt SHA256SUMS.asc

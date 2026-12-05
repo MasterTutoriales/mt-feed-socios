@@ -18,6 +18,11 @@ if ( empty( get_option( 'mt_feed_socios_borrar_datos', 0 ) ) ) {
 }
 
 delete_option( 'mt_feed_socios_tokens' );
+delete_option( 'mt_feed_socios_modos' );
+delete_option( 'mt_feed_socios_avance_pct' );
+delete_option( 'mt_feed_socios_contador' );
+delete_option( 'mt_feed_socios_stats' );
+delete_option( 'mt_feed_socios_feedburner' );
 delete_option( 'mt_feed_socios_borrar_datos' );
 
 // Las reglas de URL guardadas incluyen /feed/mt-socios/: WordPress las regenera sin el feed.
