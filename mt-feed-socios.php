@@ -3,7 +3,7 @@
  * Plugin Name:       MT Feed Socios
  * Plugin URI:        https://github.com/MasterTutoriales/mt-plugins
  * Description:       Feed RSS privado para agregadores autorizados (Squid, etc.), general o por categoría. Cada categoría va completa o en avance con enlace a la guía. Cada socio tiene su propio token; sin un token válido el feed responde 404. El feed público sigue mostrando solo el extracto.
- * Version:           1.3.1
+ * Version:           1.4.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Angel I. Matos Rivas
@@ -37,8 +37,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const MT_FS_VERSION = '1.3.1';
-const MT_FS_OPTION  = 'mt_feed_socios_tokens'; // [ token => etiqueta ]
+const MT_FS_VERSION = '1.4.0';
+const MT_FS_OPTION  = 'mt_feed_socios_tokens'; // [ sha256(token) => [ 'label' => etiqueta, 'enc' => token cifrado ] ]
 const MT_FS_FEED    = 'mt-socios';
 const MT_FS_BORRAR  = 'mt_feed_socios_borrar_datos'; // 1 = borrar todo al eliminar el plugin (uninstall.php).
 const MT_FS_MODOS   = 'mt_feed_socios_modos'; // [ term_id => 'completo' | 'avance' ]
@@ -47,6 +47,7 @@ const MT_FS_CONTAR  = 'mt_feed_socios_contador'; // 1 = contar las descargas del
 const MT_FS_STATS   = 'mt_feed_socios_stats'; // [ socio => [ total, ultimo, dias[Y-m-d], fb, fb_ultimo ] ] — sin IP ni user-agent.
 const MT_FS_FB      = 'mt_feed_socios_feedburner'; // [ socio => URL pública de FeedBurner ]
 const MT_FS_DIAS    = 30; // Días de estadísticas que se guardan.
+const MT_FS_CIFRADO = 'mtfs1:'; // Prefijo del token cifrado (solo para volver a mostrar la URL).
 
 /* -------------------------------------------------------------------------
  * Activación: primer socio (squid) y reglas de reescritura.
@@ -54,9 +55,10 @@ const MT_FS_DIAS    = 30; // Días de estadísticas que se guardan.
 register_activation_hook(
 	__FILE__,
 	function () {
+		mt_fs_migrar();
 		$tokens = get_option( MT_FS_OPTION );
 		if ( ! is_array( $tokens ) || empty( $tokens ) ) {
-			update_option( MT_FS_OPTION, array( mt_fs_new_token() => 'squid' ), false );
+			update_option( MT_FS_OPTION, mt_fs_entrada_nueva( array(), mt_fs_new_token(), 'squid' ), false );
 		}
 		add_option( MT_FS_BORRAR, 0, '', false );
 		mt_fs_register_feed();
@@ -75,9 +77,117 @@ function mt_fs_new_token() {
 	return bin2hex( random_bytes( 24 ) ); // 48 caracteres hexadecimales.
 }
 
+/* -------------------------------------------------------------------------
+ * Tokens guardados sin texto en claro.
+ *
+ * Para comprobar un token basta su huella SHA-256: los tokens son 24 bytes
+ * aleatorios, así que la huella no se puede invertir y no depende de ninguna
+ * clave (si cambian las claves de wp-config.php, las URL siguen funcionando).
+ * Además se guarda una copia cifrada (libsodium, clave derivada de wp_salt)
+ * solo para poder volver a mostrar la URL en esta pantalla.
+ * ---------------------------------------------------------------------- */
+
+/** Huella del token: es la clave del array guardado. */
+function mt_fs_huella( $token ) {
+	return hash( 'sha256', (string) $token );
+}
+
+/** Clave de 32 bytes para cifrar las copias de los tokens. */
+function mt_fs_clave_cifrado() {
+	return hash_hkdf( 'sha256', wp_salt( 'auth' ) . '|' . wp_salt( 'secure_auth' ), SODIUM_CRYPTO_SECRETBOX_KEYBYTES, 'mt-feed-socios|tokens|v1' );
+}
+
+/** Cifra un token. Cadena vacía si no se puede (la URL no se podrá mostrar, pero el token sigue valiendo). */
+function mt_fs_cifrar( $texto ) {
+	try {
+		$nonce = random_bytes( SODIUM_CRYPTO_SECRETBOX_NONCEBYTES );
+		return MT_FS_CIFRADO . base64_encode( $nonce . sodium_crypto_secretbox( (string) $texto, $nonce, mt_fs_clave_cifrado() ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Formato de almacenamiento, no ofuscación.
+	} catch ( Exception $e ) {
+		return '';
+	}
+}
+
+/** Descifra la copia de un token. Null si no se puede (copia vacía o claves de wp-config.php cambiadas). */
+function mt_fs_descifrar( $valor ) {
+	$valor = (string) $valor;
+	if ( 0 !== strpos( $valor, MT_FS_CIFRADO ) ) {
+		return null;
+	}
+	$raw = base64_decode( substr( $valor, strlen( MT_FS_CIFRADO ) ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Formato de almacenamiento, no ofuscación.
+	if ( false === $raw || strlen( $raw ) <= SODIUM_CRYPTO_SECRETBOX_NONCEBYTES + SODIUM_CRYPTO_SECRETBOX_MACBYTES ) {
+		return null;
+	}
+	try {
+		$plano = sodium_crypto_secretbox_open( substr( $raw, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ), substr( $raw, 0, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ), mt_fs_clave_cifrado() );
+	} catch ( Exception $e ) {
+		return null;
+	}
+	return false === $plano ? null : $plano;
+}
+
+/** Añade un socio al array de tokens y lo devuelve. */
+function mt_fs_entrada_nueva( $tokens, $token, $label ) {
+	$tokens[ mt_fs_huella( $token ) ] = array(
+		'label' => (string) $label,
+		'enc'   => mt_fs_cifrar( $token ),
+	);
+	return $tokens;
+}
+
+/**
+ * Migración de la 1.3.x ( [ token => etiqueta ] ): mismo token, mismas URL.
+ * Solo cambia cómo se guarda. Las entradas ya migradas no se tocan.
+ */
+function mt_fs_migrar() {
+	$tokens = get_option( MT_FS_OPTION );
+	if ( ! is_array( $tokens ) || ! $tokens ) {
+		return;
+	}
+	$nuevo   = array();
+	$cambios = false;
+	foreach ( $tokens as $clave => $valor ) {
+		if ( is_array( $valor ) && isset( $valor['label'] ) ) {
+			$nuevo[ (string) $clave ] = array(
+				'label' => (string) $valor['label'],
+				'enc'   => isset( $valor['enc'] ) ? (string) $valor['enc'] : '',
+			);
+			continue;
+		}
+		$nuevo   = mt_fs_entrada_nueva( $nuevo, (string) $clave, (string) $valor );
+		$cambios = true;
+	}
+	if ( $cambios ) {
+		update_option( MT_FS_OPTION, $nuevo, false );
+	}
+}
+add_action( 'init', 'mt_fs_migrar', 1 );
+
+/** [ huella => [ 'label' => …, 'enc' => … ] ] */
 function mt_fs_tokens() {
 	$tokens = get_option( MT_FS_OPTION, array() );
-	return is_array( $tokens ) ? $tokens : array();
+	if ( ! is_array( $tokens ) ) {
+		return array();
+	}
+	$salida = array();
+	foreach ( $tokens as $huella => $valor ) {
+		if ( is_array( $valor ) && isset( $valor['label'] ) ) {
+			$salida[ (string) $huella ] = array(
+				'label' => (string) $valor['label'],
+				'enc'   => isset( $valor['enc'] ) ? (string) $valor['enc'] : '',
+			);
+		}
+	}
+	return $salida;
+}
+
+/** [ huella => etiqueta ] */
+function mt_fs_etiquetas() {
+	return array_map(
+		function ( $t ) {
+			return $t['label'];
+		},
+		mt_fs_tokens()
+	);
 }
 
 add_action( 'init', 'mt_fs_register_feed' );
@@ -91,9 +201,10 @@ function mt_fs_label_for_request() {
 	if ( '' === $given ) {
 		return false;
 	}
-	foreach ( mt_fs_tokens() as $token => $label ) {
-		if ( hash_equals( (string) $token, $given ) ) {
-			return (string) $label;
+	$huella = mt_fs_huella( $given );
+	foreach ( mt_fs_tokens() as $guardada => $datos ) {
+		if ( hash_equals( (string) $guardada, $huella ) ) {
+			return (string) $datos['label'];
 		}
 	}
 	return false;
@@ -545,9 +656,7 @@ function mt_fs_handle_add() {
 	check_admin_referer( 'mt_fs_add' );
 	$label = isset( $_POST['label'] ) ? sanitize_key( wp_unslash( $_POST['label'] ) ) : '';
 	if ( '' !== $label ) {
-		$tokens                      = mt_fs_tokens();
-		$tokens[ mt_fs_new_token() ] = $label;
-		update_option( MT_FS_OPTION, $tokens, false );
+		update_option( MT_FS_OPTION, mt_fs_entrada_nueva( mt_fs_tokens(), mt_fs_new_token(), $label ), false );
 	}
 	wp_safe_redirect( mt_fs_admin_url() );
 	exit;
@@ -559,12 +668,12 @@ function mt_fs_handle_revoke() {
 		wp_die( 'No autorizado' );
 	}
 	check_admin_referer( 'mt_fs_revoke' );
-	$token  = isset( $_POST['token'] ) ? sanitize_text_field( wp_unslash( $_POST['token'] ) ) : '';
+	$huella = isset( $_POST['huella'] ) ? strtolower( (string) preg_replace( '/[^a-f0-9]/i', '', sanitize_text_field( wp_unslash( $_POST['huella'] ) ) ) ) : '';
 	$tokens = mt_fs_tokens();
-	$label  = isset( $tokens[ $token ] ) ? (string) $tokens[ $token ] : '';
-	unset( $tokens[ $token ] );
+	$label  = isset( $tokens[ $huella ] ) ? (string) $tokens[ $huella ]['label'] : '';
+	unset( $tokens[ $huella ] );
 	update_option( MT_FS_OPTION, $tokens, false );
-	if ( '' !== $label && ! in_array( $label, $tokens, true ) ) {
+	if ( '' !== $label && ! in_array( $label, mt_fs_etiquetas(), true ) ) {
 		$stats = mt_fs_stats();
 		$fb    = mt_fs_feedburner_urls();
 		unset( $stats[ $label ], $fb[ $label ] );
@@ -584,7 +693,7 @@ function mt_fs_handle_feedburner() {
 	$label = isset( $_POST['label'] ) ? sanitize_key( wp_unslash( $_POST['label'] ) ) : '';
 	$url   = isset( $_POST['feedburner'] ) ? mt_fs_limpiar_feedburner( sanitize_text_field( wp_unslash( $_POST['feedburner'] ) ) ) : '';
 	$args  = array( 'mt-fs-guardado' => 1 );
-	if ( '' !== $label && in_array( $label, mt_fs_tokens(), true ) ) {
+	if ( '' !== $label && in_array( $label, mt_fs_etiquetas(), true ) ) {
 		$fb = mt_fs_feedburner_urls();
 		if ( '' === $url ) {
 			if ( ! empty( $_POST['feedburner'] ) ) {
@@ -674,9 +783,11 @@ function mt_fs_admin_page() {
 			<?php if ( ! mt_fs_tokens() ) : ?>
 				<tr><td colspan="3">Todavía no hay socios.</td></tr>
 			<?php endif; ?>
-			<?php foreach ( mt_fs_tokens() as $token => $label ) : ?>
+			<?php foreach ( mt_fs_tokens() as $huella => $datos ) : ?>
 				<?php
-				$url = add_query_arg( 'token', $token, $base );
+				$label = $datos['label'];
+				$token = mt_fs_descifrar( $datos['enc'] );
+				$url   = null === $token ? '' : add_query_arg( 'token', $token, $base );
 				$r   = mt_fs_resumen( $label );
 				$fb  = mt_fs_feedburner_urls();
 				$fbu = isset( $fb[ $label ] ) ? $fb[ $label ] : '';
@@ -700,8 +811,12 @@ function mt_fs_admin_page() {
 						<?php endif; ?>
 					</td>
 					<td>
+						<?php if ( '' === $url ) : ?>
+						<p class="description"><strong>No se puede mostrar la URL</strong> (las claves de seguridad de WordPress han cambiado o el token se guardó sin copia). La URL que ya tiene el socio sigue funcionando. Si la necesitas, revoca este socio y créalo de nuevo: tendrá una URL nueva.</p>
+						<?php else : ?>
 						<label class="mt-fs-url"><span>Todo</span><input type="text" readonly class="large-text code" onclick="this.select()" value="<?php echo esc_attr( $url ); ?>"></label>
-						<?php if ( $cats ) : ?>
+						<?php endif; ?>
+						<?php if ( $cats && '' !== $url ) : ?>
 						<details>
 							<summary>Feeds por categoría (<?php echo (int) count( $cats ); ?>)</summary>
 							<?php foreach ( $cats as $cat ) : ?>
@@ -727,7 +842,7 @@ function mt_fs_admin_page() {
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm('¿Revocar el acceso de este socio? Todas sus URL dejarán de funcionar.');">
 							<?php wp_nonce_field( 'mt_fs_revoke' ); ?>
 							<input type="hidden" name="action" value="mt_fs_revoke">
-							<input type="hidden" name="token" value="<?php echo esc_attr( $token ); ?>">
+							<input type="hidden" name="huella" value="<?php echo esc_attr( $huella ); ?>">
 							<button class="button button-link-delete">Revocar</button>
 						</form>
 					</td>

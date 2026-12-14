@@ -3,7 +3,7 @@ Tags: rss, feed, full text, aggregator, token
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -42,6 +42,12 @@ This plugin does not connect to any external service. Aggregators read the feed 
 By default, deleting the plugin keeps the partner tokens, so the same URLs work again after a reinstall. To delete every trace, tick "Al eliminar el plugin, borrar todos sus datos" at the end of the settings page and save before deleting the plugin. This removes all tokens and settings, and lets WordPress rebuild its URL rules without the private feed. Deactivating or updating the plugin never deletes data.
 
 == Changelog ==
+
+= 1.4.0 =
+* Partner tokens are no longer stored in plain text. To check a request the plugin keeps only the SHA-256 fingerprint of each token (tokens are 24 random bytes, so the fingerprint cannot be reversed, and it does not depend on any key: feed URLs keep working even if the WordPress security keys change).
+* An encrypted copy of each token (libsodium secretbox, key derived with HKDF from the WordPress security keys, context unique to this plugin) is kept only to show the partner URL again on the settings screen. If it cannot be decrypted, the screen says so and the partner's existing URL still works.
+* Existing tokens are migrated automatically: same tokens, same URLs, nothing to send to partners again.
+* Revoking a partner now sends the fingerprint, not the token.
 
 = 1.3.1 =
 * Restored from the signed 1.2.2 release: full GPL-3.0-or-later notice, SPDX tags, Update URI: false and author.

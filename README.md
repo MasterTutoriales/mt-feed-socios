@@ -10,7 +10,7 @@
 [![Semgrep: análisis en cada commit](https://img.shields.io/badge/Semgrep-an%C3%A1lisis%20en%20cada%20commit-2D9C6F?logo=semgrep&logoColor=white)](https://semgrep.dev/)
 [![Último cambio](https://img.shields.io/github/last-commit/MasterTutoriales/mt-feed-socios)](https://github.com/MasterTutoriales/mt-feed-socios/commits/main)
 
-Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **1.3.1**.
+Plugin de WordPress de [MasterTutoriales](https://mastertutoriales.com). Versión **1.4.0**.
 
 Feed RSS privado para agregadores autorizados. Cada socio tiene su propio token; sin un token válido el feed responde 404. El feed público sigue mostrando solo el extracto.
 
@@ -19,12 +19,13 @@ Feed RSS privado para agregadores autorizados. Cada socio tiene su propio token;
 - Contador de descargas por socio (sin IP, user-agent ni cookies), desactivable.
 - Dirección de Google FeedBurner opcional por socio.
 - Exportar e importar los ajustes en JSON (nunca los tokens ni las estadísticas).
+- Los tokens no se guardan en claro: para comprobarlos basta su huella SHA-256 (no depende de ninguna clave, así que las URL siguen funcionando aunque cambien las claves de WordPress) y se guarda una copia cifrada con libsodium solo para volver a mostrar la URL en los ajustes.
 
 Ajustes: **Ajustes › MT Feed Socios**.
 
 ## Revisión de seguridad
 
-El código ha pasado las revisiones de seguridad y calidad (noviembre de 2026) sin problemas detectados:
+El código ha pasado las revisiones de seguridad y calidad de noviembre de 2026 (hasta la versión 1.3.1) sin problemas detectados:
 
 - [Plugin Check](https://wordpress.org/plugins/plugin-check/), la herramienta oficial del equipo de plugins de WordPress.org.
 - [JAZ-X Code Inspection](https://wordpress.org/plugins/jaz-x-code-inspection/), inspección estática del código.
@@ -46,7 +47,7 @@ gpg --import KEYS.asc
 gpg --fingerprint 1CDD55123BB2AF6FDF5DEF40984AFB5D59158993
 
 # 2. Comprueba la firma del .zip
-gpg --verify mt-feed-socios-1.3.1.zip.asc mt-feed-socios-1.3.1.zip
+gpg --verify mt-feed-socios-1.4.0.zip.asc mt-feed-socios-1.4.0.zip
 
 # 3. Comprueba las sumas de control (gpg verifica la firma y extrae la lista)
 gpg --output SHA256SUMS --decrypt SHA256SUMS.asc
