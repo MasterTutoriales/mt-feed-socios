@@ -1,7 +1,7 @@
 # MT Feed Socios
 
 [![Licencia: GPL v3 o posterior](https://img.shields.io/github/license/MasterTutoriales/mt-feed-socios)](LICENSE)
-[![WordPress 6.0+, probado hasta 7.1](https://img.shields.io/badge/WordPress-6.0%2B%20%C2%B7%20probado%207.1-21759B?logo=wordpress&logoColor=white)](https://wordpress.org/download/)
+[![WordPress 6.0+, probado hasta 7.2](https://img.shields.io/badge/WordPress-6.0%2B%20%C2%B7%20probado%207.2-21759B?logo=wordpress&logoColor=white)](https://wordpress.org/download/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/supported-versions.php)
 [![Quality Gate (SonarQube Cloud)](https://sonarcloud.io/api/project_badges/measure?project=MasterTutoriales_mt-feed-socios&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=MasterTutoriales_mt-feed-socios)
 [![Seguridad (SonarQube Cloud)](https://sonarcloud.io/api/project_badges/measure?project=MasterTutoriales_mt-feed-socios&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=MasterTutoriales_mt-feed-socios)
